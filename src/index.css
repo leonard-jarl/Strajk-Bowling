@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-worksans: "Work Sans", sans-serif;
+}
+
+.font-bebas {
+  font-family: var(--font-bebas);
+}
+
+@theme {
+  --color-*: initial;
+  --color-pink: #fff4f1;
+  --color-red: #ec315a;
+  --color-purple: #340d6d;
+  --color-white: #ffffff;
+  --color-black: #1c1919;
+}
+
+html {
+  background-color: var(--color-pink);
+  font-family: var(--font-worksans);
+}
+
+h1 {
+  font-family: var(--font-bebas);
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--color-red);
+}
+
+h2 {
+  font-family: var(--font-bebas);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--color-purple);
+  align-self: center;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 8px;
+  margin-top: -25px;
+  color: var(--color-purple);
+}
+
+select {
+  border: 1px solid var(--color-purple);
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 24px;
+  appearance: none;
+  width: 100%;
+}
+
+select:focus {
+  border-color: var(--color-red);
+  outline: none;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.removeButton {
+  background-image: url(./assets/removeButton.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 40px;
+  height: 40px;
+}
+
+.addButton {
+  background-image: url(./assets/addButton.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 50px;
+  height: 50px;
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutToTop {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.nav-overlay {
+  animation: slideInFromTop 0.3s ease-out forwards;
+}
+
+.nav-overlay.closing {
+  animation: slideOutToTop 0.3s ease-in forwards;
+}
